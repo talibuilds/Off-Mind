@@ -130,7 +130,7 @@ export default function Home() {
           <a href="https://osdhack.com" target="_blank" rel="noopener noreferrer">
             OSDHack 2026
           </a>{' '}
-          · Mohammad Talib Khan
+          · <a href="https://github.com/talibuilds" target="_blank" rel="noopener noreferrer">@talibuilds</a>
         </div>
         <div className="footer-right">
           <svg className="footer-lock" viewBox="0 0 16 16" fill="currentColor">

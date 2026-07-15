@@ -93,4 +93,4 @@ Open **http://localhost:3000**
 
 ## 📝 License
 
-[MIT](LICENSE) — Mohammad Talib Khan, 2026
+[MIT](LICENSE) — Talib Khan, 2026

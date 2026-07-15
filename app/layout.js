@@ -12,7 +12,7 @@ export const metadata = {
     "Transformers.js",
     "privacy",
   ],
-  authors: [{ name: "Mohammad Talib Khan" }],
+  authors: [{ name: "Talib Khan" }],
 };
 
 export default function RootLayout({ children }) {
