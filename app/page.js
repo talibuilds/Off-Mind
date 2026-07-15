@@ -64,12 +64,17 @@ export default function Home() {
   return (
     <div className="app">
       {/* ── Hero ── */}
-      <section className="hero" style={{ paddingTop: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
+      <section className="hero" style={{ paddingTop: '3rem' }}>
+        <div className="hero-tag">
+          <span className="hero-tag-dot" />
+          On-Device AI · OSDHack 2026
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '-4rem', marginBottom: '-3.5rem', position: 'relative' }}>
           <Image src="/logo.png" alt="OffMind Logo" width={360} height={360} className="hero-logo-img" />
         </div>
         
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.625rem', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.625rem', marginBottom: '1.5rem', position: 'relative', zIndex: 10 }}>
           <ModelLoader
             status={modelStatus}
             progress={modelProgress}
@@ -78,10 +83,6 @@ export default function Home() {
           <OfflineIndicator modelReady={modelStatus === 'ready'} />
         </div>
 
-        <div className="hero-tag">
-          <span className="hero-tag-dot" />
-          On-Device AI · OSDHack 2026
-        </div>
         <h1>Process text without<br />the internet.</h1>
         <p>
           Paste notes, articles, or transcripts — get a <strong>summary</strong>,{' '}
