@@ -63,15 +63,13 @@ export default function Home() {
 
   return (
     <div className="app">
-      {/* ── Navigation ── */}
-      <nav className="nav">
-        <div className="nav-brand">
-          <div className="nav-logo-container">
-            <Image src="/logo.png" alt="OffMind Logo" width={56} height={56} className="nav-logo-img" />
-          </div>
-          <span className="nav-name" style={{ fontSize: '1.25rem' }}>OffMind</span>
+      {/* ── Hero ── */}
+      <section className="hero" style={{ paddingTop: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
+          <Image src="/logo.png" alt="OffMind Logo" width={360} height={360} className="hero-logo-img" />
         </div>
-        <div className="nav-badges">
+        
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.625rem', marginBottom: '1rem' }}>
           <ModelLoader
             status={modelStatus}
             progress={modelProgress}
@@ -79,16 +77,10 @@ export default function Home() {
           />
           <OfflineIndicator modelReady={modelStatus === 'ready'} />
         </div>
-      </nav>
 
-      {/* ── Hero ── */}
-      <section className="hero">
         <div className="hero-tag">
           <span className="hero-tag-dot" />
           On-Device AI · OSDHack 2026
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-          <Image src="/logo.png" alt="OffMind Logo" width={200} height={200} className="hero-logo-img" />
         </div>
         <h1>Process text without<br />the internet.</h1>
         <p>
