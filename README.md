@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OffMind
 
-## Getting Started
+**On-device AI text processor — summary, keywords, and flashcards. Runs 100% in your browser. Zero API calls.**
 
-First, run the development server:
+[![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)](LICENSE)
+[![OSDHack 2026](https://img.shields.io/badge/OSDHack-2026-black.svg)](https://osdhack.com)
+[![Works Offline](https://img.shields.io/badge/Works-Offline-green.svg)](#)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## What I Built
+
+OffMind is a web app that lets you paste any text — notes, articles, transcripts — and instantly get an AI-generated summary, extracted keywords, and auto-generated flashcards. The entire AI pipeline runs **locally in your browser** using WebAssembly. After the model downloads once, it works with WiFi completely off. Your data never touches a server.
+
+## Why It Matters
+
+- **Privacy by architecture:** Your notes and personal text never leave your device. No server to breach, no API key to leak.
+- **True offline capability:** Works on trains, planes, rural areas, restricted networks. Load once, use forever.
+- **Zero cost:** No API subscriptions, no usage limits, no rate-limiting. AI runs on your hardware.
+
+## How It Works
+
+```
+Input Text  →  On-Device AI (summarization)  →  Summary
+                                              →  Keywords (TF analysis)
+                                              →  Flashcards (rule-based)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Input:** Paste any text into the input panel
+2. **Model Loading:** On first use, the AI model (~90MB) downloads and is cached by the browser
+3. **Summarization:** Text is processed through a local DistilBART model running via WASM
+4. **Keywords:** Top keywords extracted using term-frequency analysis (pure JavaScript)
+5. **Flashcards:** Q&A flashcards auto-generated from the summary using rule-based string logic
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## How It Uses On-Device AI
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+OffMind uses **[Transformers.js](https://github.com/huggingface/transformers.js)** (`@huggingface/transformers`) to run the **`Xenova/distilbart-cnn-6-6`** summarization model directly in the browser.
 
-## Learn More
+- Model runs via **WebAssembly (WASM)** — no backend server, no cloud API calls
+- After initial download (~90MB), the model is **cached in browser Cache Storage**
+- All subsequent uses — even fully offline — load from cache and run inference locally
+- **Zero AI API calls are made.** The app includes a real-time network request counter proving this
+- The app intercepts `fetch` and `XMLHttpRequest` after model load to count and display network requests — confirming 0 calls during processing
 
-To learn more about Next.js, take a look at the following resources:
+## How to Run It
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git clone https://github.com/your-username/offmind.git
+cd offmind
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open **http://localhost:3000**
 
-## Deploy on Vercel
+**Requirements:**
+- Node.js 18+
+- Modern browser (Chrome, Edge, Firefox, Safari) with WASM support
+- Internet for first load only (model download)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Verify Offline
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Open the app and process some text (model downloads)
+2. Wait for the "Model cached — 100% on-device" badge
+3. Turn off WiFi
+4. Paste new text and click "Process" — it still works
+5. Check "Requests: 0" counter
+
+## Screenshots
+
+> Screenshots will be added after deployment.
+
+## Demo Video
+
+> 🎥 Demo video link: [Will be added before submission]
+
+## Tech Stack
+
+- **Next.js** (App Router) — React framework
+- **Transformers.js** (`@huggingface/transformers`) — on-device AI via WASM
+- **Xenova/distilbart-cnn-6-6** — DistilBART summarization model
+- **Pure CSS** — Custom black & white design system
+- **No backend, no database, no auth** — 100% client-side
+
+## License
+
+[MIT](LICENSE) — Mohammad Talib Khan, 2026
