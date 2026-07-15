@@ -9,7 +9,7 @@ import KeywordsCard from '@/components/KeywordsCard';
 import FlashcardsCard from '@/components/FlashcardsCard';
 import OfflineIndicator from '@/components/OfflineIndicator';
 import { loadSummarizer, summarizeText } from '@/lib/summarize';
-import { extractKeywords, generateFlashcards } from '@/lib/textUtils';
+import { extractKeywords, generateFlashcards, formatSummaryBullets } from '@/lib/textUtils';
 
 export default function Home() {
   const [modelStatus, setModelStatus] = useState('idle');
@@ -17,7 +17,7 @@ export default function Home() {
   const [modelError, setModelError] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [isDone, setIsDone] = useState(false);
-  const [summary, setSummary] = useState('');
+  const [summaryBullets, setSummaryBullets] = useState([]);
   const [keywords, setKeywords] = useState([]);
   const [flashcards, setFlashcards] = useState([]);
 
@@ -43,7 +43,8 @@ export default function Home() {
       setKeywords(extractedKeywords);
 
       const generatedSummary = await summarizeText(text);
-      setSummary(generatedSummary);
+      const bullets = formatSummaryBullets(generatedSummary);
+      setSummaryBullets(bullets);
 
       const generatedFlashcards = generateFlashcards(generatedSummary);
       setFlashcards(generatedFlashcards);
@@ -121,9 +122,9 @@ export default function Home() {
             </div>
           ) : (
             <>
-              <SummaryCard summary={summary} />
-              <KeywordsCard keywords={keywords} />
+              <SummaryCard summaryBullets={summaryBullets} />
               <FlashcardsCard flashcards={flashcards} />
+              <KeywordsCard keywords={keywords} />
             </>
           )}
         </div>

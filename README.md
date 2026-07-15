@@ -1,48 +1,65 @@
-# OffMind
+# 🔲 OffMind
 
-**On-device AI text processor — summary, keywords, and flashcards. Runs 100% in your browser. Zero API calls.**
+> **On-device AI text processor — summary, keywords, and flashcards. Runs 100% in your browser. Zero API calls.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-white.svg)](LICENSE)
-[![OSDHack 2026](https://img.shields.io/badge/OSDHack-2026-black.svg)](https://osdhack.com)
-[![Works Offline](https://img.shields.io/badge/Works-Offline-green.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-white.svg?style=for-the-badge)](LICENSE)
+[![OSDHack 2026](https://img.shields.io/badge/OSDHack-2026-black.svg?style=for-the-badge)](https://osdhack.com)
+[![Works Offline](https://img.shields.io/badge/Status-Fully_Offline-4ade80.svg?style=for-the-badge)](#)
 
 ---
 
-## What I Built
+## 🚀 What I Built
 
-OffMind is a web app that lets you paste any text — notes, articles, transcripts — and instantly get an AI-generated summary, extracted keywords, and auto-generated flashcards. The entire AI pipeline runs **locally in your browser** using WebAssembly. After the model downloads once, it works with WiFi completely off. Your data never touches a server.
+**OffMind** is a web app that lets you paste any text — notes, articles, transcripts — and instantly get an AI-generated summary, extracted keywords, and auto-generated interactive flashcards. 
 
-## Why It Matters
+The entire AI pipeline runs **locally in your browser** using WebAssembly. After the model downloads once, it works with WiFi completely off. Your data never touches a server.
+
+## 🛡️ Why It Matters
 
 - **Privacy by architecture:** Your notes and personal text never leave your device. No server to breach, no API key to leak.
 - **True offline capability:** Works on trains, planes, rural areas, restricted networks. Load once, use forever.
 - **Zero cost:** No API subscriptions, no usage limits, no rate-limiting. AI runs on your hardware.
 
-## How It Works
+---
 
+## 📸 Screenshots
+
+| Dashboard View | Processing State |
+|:---:|:---:|
+| <img src="/public/image.png" alt="OffMind Dashboard" width="400"/> | <img src="/public/image copy.png" alt="OffMind Processing" width="400"/> |
+
+---
+
+## 🧠 System Architecture
+
+OffMind processes text in three isolated pipelines, running entirely inside the client's browser environment.
+
+```mermaid
+graph TD
+    A[User Input] --> B{Client Browser}
+    
+    subgraph "On-Device Processing (No Internet)"
+        B -->|WebAssembly| C[@huggingface/transformers]
+        B -->|Term Frequency| D[Keyword Extractor]
+        
+        C -->|distilbart-cnn-6-6| E[AI Summary]
+        
+        E --> F[Flashcard Generator]
+        E --> G[Bullet Points]
+        D --> H[Keyword Pills]
+        
+        F --> I[Interactive Flashcards]
+    end
+    
+    E -.->|Cache Storage| C
 ```
-Input Text  →  On-Device AI (summarization)  →  Summary
-                                              →  Keywords (TF analysis)
-                                              →  Flashcards (rule-based)
-```
 
-1. **Input:** Paste any text into the input panel
-2. **Model Loading:** On first use, the AI model (~90MB) downloads and is cached by the browser
-3. **Summarization:** Text is processed through a local DistilBART model running via WASM
-4. **Keywords:** Top keywords extracted using term-frequency analysis (pure JavaScript)
-5. **Flashcards:** Q&A flashcards auto-generated from the summary using rule-based string logic
+1. **Model Loading:** On first use, the AI model (~90MB) downloads and is cached by the browser.
+2. **Summarization:** Text is processed through a local DistilBART model running via WASM.
+3. **Keywords:** Top keywords extracted using term-frequency analysis (pure JavaScript).
+4. **Flashcards:** Q&A flashcards auto-generated from the summary using advanced regex strategies.
 
-## How It Uses On-Device AI
-
-OffMind uses **[Transformers.js](https://github.com/huggingface/transformers.js)** (`@huggingface/transformers`) to run the **`Xenova/distilbart-cnn-6-6`** summarization model directly in the browser.
-
-- Model runs via **WebAssembly (WASM)** — no backend server, no cloud API calls
-- After initial download (~90MB), the model is **cached in browser Cache Storage**
-- All subsequent uses — even fully offline — load from cache and run inference locally
-- **Zero AI API calls are made.** The app includes a real-time network request counter proving this
-- The app intercepts `fetch` and `XMLHttpRequest` after model load to count and display network requests — confirming 0 calls during processing
-
-## How to Run It
+## 💻 How to Run It
 
 ```bash
 git clone https://github.com/your-username/offmind.git
@@ -58,30 +75,22 @@ Open **http://localhost:3000**
 - Modern browser (Chrome, Edge, Firefox, Safari) with WASM support
 - Internet for first load only (model download)
 
-### Verify Offline
+### Verify Offline Mode
 
-1. Open the app and process some text (model downloads)
-2. Wait for the "Model cached — 100% on-device" badge
-3. Turn off WiFi
-4. Paste new text and click "Process" — it still works
-5. Check "Requests: 0" counter
+1. Open the app and process some text (model downloads).
+2. Wait for the "Model cached — 100% on-device" badge.
+3. Turn off your computer's WiFi.
+4. Paste new text and click "Process" — it will still work flawlessly.
+5. Check the "Requests: 0" counter at the bottom of the page.
 
-## Screenshots
-
-> Screenshots will be added after deployment.
-
-## Demo Video
-
-> 🎥 Demo video link: [Will be added before submission]
-
-## Tech Stack
+## 🛠️ Tech Stack
 
 - **Next.js** (App Router) — React framework
 - **Transformers.js** (`@huggingface/transformers`) — on-device AI via WASM
 - **Xenova/distilbart-cnn-6-6** — DistilBART summarization model
-- **Pure CSS** — Custom black & white design system
+- **Pure CSS** — Custom ultra-premium black & white design system
 - **No backend, no database, no auth** — 100% client-side
 
-## License
+## 📝 License
 
 [MIT](LICENSE) — Mohammad Talib Khan, 2026

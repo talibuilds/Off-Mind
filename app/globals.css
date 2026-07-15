@@ -496,6 +496,28 @@ body {
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+.summary-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.summary-list li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.summary-list li::before {
+  content: "•";
+  color: var(--white-40);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
 /* ── Keywords ── */
 .keywords-wrap {
   padding: 0 1.5rem 1.5rem;
@@ -562,16 +584,24 @@ body {
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
+  transition: all 0.3s var(--ease);
 }
 
 .flashcard-front {
-  background: var(--black-elevated);
+  background: linear-gradient(145deg, var(--black-elevated), var(--black-card));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.flashcard:hover .flashcard-front {
+  border-color: var(--white-20);
+  background: linear-gradient(145deg, #181818, var(--black-card));
 }
 
 .flashcard-back {
-  background: var(--white-05);
+  background: linear-gradient(145deg, var(--white-05), var(--black-card));
   transform: rotateY(180deg);
-  border-color: var(--border-hover);
+  border-color: var(--green-soft);
+  box-shadow: inset 0 1px 0 rgba(74, 222, 128, 0.05);
 }
 
 .flashcard-type {
