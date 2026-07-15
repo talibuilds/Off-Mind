@@ -39,7 +39,7 @@ graph TD
     A[User Input] --> B{Client Browser}
     
     subgraph "On-Device Processing (No Internet)"
-        B -->|WebAssembly| C[@huggingface/transformers]
+        B -->|WebAssembly| C["@huggingface/transformers"]
         B -->|Term Frequency| D[Keyword Extractor]
         
         C -->|distilbart-cnn-6-6| E[AI Summary]
